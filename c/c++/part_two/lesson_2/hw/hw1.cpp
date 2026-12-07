@@ -8,8 +8,6 @@ class Fraction{
     private:
         int numerator = 0,denominator = 1;
         
-        
-        
         int findGCD() const {
             int a = abs(numerator);
             int b = abs(denominator);
