@@ -7,6 +7,20 @@ using namespace std;
 class Fraction{
     private:
         int numerator = 0,denominator = 1;
+        
+        
+        
+        int findGCD() const {
+            int a = abs(numerator);
+            int b = abs(denominator);
+
+            while (b != 0) {
+                int temp = b;
+                b = a % b;
+                a = temp;
+            }
+            return a; 
+    }
     public :
 
         Fraction() = default; 
@@ -17,26 +31,31 @@ class Fraction{
              numerator = x;denominator = y;
 
             }
+
+        int getNumerator () {return numerator;}
+        int getDenominator () {return denominator;}
+
         void summ (Fraction x){
             if (denominator != x.denominator){
                 int  summ = (numerator*x.denominator) +( x.numerator*denominator);
                 
-                cout << summ << '\n'
+                cout << summ/findGCD()<< '\n'
                  <<  '-' << '\n'
-                 << denominator*x.denominator << '\n';
+                 << (denominator*x.denominator)/findGCD() << '\n';
 
                 }
             else { int summ = numerator + x.numerator;
-                cout << summ << '\n'
+                cout << summ/findGCD() << '\n'
                  <<  '-' << '\n'
-                 << denominator << '\n'; 
+                 << denominator/findGCD() << '\n'; 
                 }
-
-        }
+        }       
 };
 
 int main(){
     Fraction y (10,4);
     Fraction x (12,5);
     y.summ(x);
+
+
 }
