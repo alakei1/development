@@ -27,19 +27,23 @@ int *pa;
 using namespace std;
 
 int main (){
+    /*int a = 5, b = 0; int *pa; pa = &a; 
+    То есть a хранит в себе объект типа int 5, 
+    pa ссылается на адрес числа a, *pa — это само число. 
+    То есть если мы меняем *pa, то и поменяется a, так как мы меняем один и тот же объект в памяти».*/
     int a = 5, b = 0;
     int *pa; pa = &a;
-    cout << "a = " << a << endl;
-    cout << "*pa = " << *pa << endl;
-    cout << "pa = " << pa << endl;
+        cout << "a = " << a << endl;
+        cout << "*pa = " << *pa << endl;
+        cout << "pa = " << pa << endl;
     b = *pa -3;
-    cout << "b = " << b << endl;
+        cout << "b = " << b << endl;
     if (a == *pa) *pa =b;
-    cout << "a = " << a << endl;
-    cout << "*pa = " << *pa << endl;
+        cout << "a = " << a << endl;
+        cout << "*pa = " << *pa << endl;
     b = 6; pa = &b;
-    cout << "b = " << b << endl;
-    cout << "*pa = " << *pa << endl;
-    cout << "pa = " << pa << endl;
-    cout << "a = " << a << endl;    
+        cout << "b = " << b << endl;
+        cout << "*pa = " << *pa << endl;
+        cout << "pa = " << pa << endl;
+        cout << "a = " << a << endl;    
 }
